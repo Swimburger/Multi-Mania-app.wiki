@@ -1,2 +1,2 @@
-* [Backend](wiki/Backend)
-* Android
+* [Backend](Backend)
+* [Android](Android)
