@@ -108,3 +108,179 @@ class TagRepository{
 ```
 The functions are all static. Always use parameterized queries when using a user provided parameter.
 You can get a PDO connection with the Utilities::getConnection(); function.
+
+## API ##
+### talks ###
+
+**GET /talks**
+
+Response:
+
+```
+#!json
+
+[
+{
+"id":"1",
+"title":"Title of the talk",
+"from":"2014-05-19 09:30:00","to":"2014-05-19 10:30:00",
+"content":"Description of the talk"
+,"room_id":"1",
+"isKeynote":"true"
+},
+...
+]
+```
+
+### Tags ###
+
+**GET /tags**
+
+Response:
+
+```
+#!json
+
+[
+{
+"id":"1",
+"name":"INSP"
+},
+...
+]
+```
+
+### Rooms ###
+
+**GET /rooms**
+
+Response:
+
+```
+#!json
+
+[
+{
+"id":"1",
+"name":"ROOM 1"
+},
+...
+]
+```
+
+### Speakers ###
+
+**GET /speakers**
+
+Response:
+
+```
+#!json
+
+[
+{
+"id":"1",
+"name":"Mihai Corlan"
+},
+...
+]
+```
+
+### TalkTags ###
+
+**GET /talk_tags**
+
+Response:
+
+```
+#!json
+
+[
+{
+"talk_id":"1",
+"tag_id":"1"
+},
+...
+]
+```
+
+### TalkSpeakers ###
+
+**GET /talk_speakers**
+
+Response:
+
+```
+#!json
+
+[
+{
+"talk_id":"1",
+"speaker_id":"1"
+},
+...
+]
+```
+
+### News ###
+
+**GET /news**
+
+Response:
+
+```
+#!json
+
+[
+{
+        "id": "39",
+        "title": "AFTERPARTY @ HOOCHIE COOCHIE",
+        "img": "http://multi-mania.be/14/wp-content/uploads/hoochie-coochie-3-470x470.jpg",
+        "short_description": "The Official Afterparty of the Multi-Mania conference will take place on May 20th, 2014 starting from 20:30 at Hoochie Coochie (Jan Persijnstraat 12, 8500 Kortrijk)..",
+        "long_description": "<p>The Official Afterparty of the Multi-Mania conference will take place on May 20th, 2014 starting from 20:30 at Hoochie Coochie (Jan Persijnstraat 12, 8500 Kortrijk). Meet some of the Multi-Mania speakers, enjoy your free drink and show us your party moves.</p>",
+        "importance": "0",
+        "order": "0"
+    },
+...
+]
+```
+
+### Users ###
+
+**POST /users/:id**
+
+Response: The response body will be the ":id" if inserted successfully
+
+**GET /users/:userId/talks**
+
+Response: The response looks like the GET /talks response with the difference that you get an extra property, isFavorite.
+
+```
+#!json
+
+[
+{
+        "id": "1",
+        "title": "the title of the talk",
+        "from": "2014-05-19 09:30:00",
+        "to": "2014-05-19 10:30:00",
+        "content": "The description of the talk.",
+        "room_id": "1",
+        "isKeynote": "true",
+        "isFavorite": "true"
+    },
+...
+]
+```
+
+**POST /users/:userId/talks/:talkId**
+
+Response: The response will either be "success" or an error message.
+
+**DELETE /users/:userId/talks/:talkId**
+
+Response: The response will either be "success" or an error message.
+
+**GET /users/:userId/lastupdated**
+
+Response: The response will return the date like this "2014-12-16 23:06:43"
