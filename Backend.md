@@ -106,7 +106,7 @@ class TagRepository{
 
 }
 ```
-The functions are all static. Always use parameterized queries when using a user provided parameter.
+The functions are all static. Always use parametrized queries when using a user provided parameter.
 You can get a PDO connection with the Utilities::getConnection(); function.
 
 ## API ##
@@ -114,21 +114,31 @@ You can get a PDO connection with the Utilities::getConnection(); function.
 
 **GET /talks**
 
+Return all talks.
+* id: The id of the talk
+* title: The title of the talk
+* from: The start time of the talk
+* to: The end of the talk
+* content: The description of the talk
+* room_id: The id of the room that the talk will occur at
+* isKeynote: Is the talk a keynote or not?
+
 Response:
 
 ```
 #!json
 
 [
-{
-"id":"1",
-"title":"Title of the talk",
-"from":"2014-05-19 09:30:00","to":"2014-05-19 10:30:00",
-"content":"Description of the talk"
-,"room_id":"1",
-"isKeynote":"true"
-},
-...
+    {
+        "id":"1",
+        "title":"Title of the talk",
+        "from":"2014-05-19 09:30:00",
+        "to":"2014-05-19 10:30:00",
+        "content":"Description of the talk",
+        "room_id":"1",
+        "isKeynote":"true"
+    },
+    ...
 ]
 ```
 
@@ -136,17 +146,21 @@ Response:
 
 **GET /tags**
 
+Return all tags.
+* id: The id of the tag
+* name: The name of the tag
+
 Response:
 
 ```
 #!json
 
 [
-{
-"id":"1",
-"name":"INSP"
-},
-...
+    {
+        "id":"1",
+        "name":"INSP"
+    },
+    ...
 ]
 ```
 
@@ -154,17 +168,21 @@ Response:
 
 **GET /rooms**
 
+Return all rooms.
+* id: The id of the room
+* name: The name of the room
+
 Response:
 
 ```
 #!json
 
 [
-{
-"id":"1",
-"name":"ROOM 1"
-},
-...
+    {
+        "id":"1",
+        "name":"ROOM 1"
+    },
+    ...
 ]
 ```
 
@@ -172,17 +190,21 @@ Response:
 
 **GET /speakers**
 
+Return all speakers.
+* id: The id of the speaker
+* name: The name of the speaker
+
 Response:
 
 ```
 #!json
 
 [
-{
-"id":"1",
-"name":"Mihai Corlan"
-},
-...
+    {
+        "id":"1",
+        "name":"Mihai Corlan"
+    },
+    ...
 ]
 ```
 
@@ -190,17 +212,21 @@ Response:
 
 **GET /talk_tags**
 
+Return all talkTags. This is to associate multiple tags with multiple talks
+* talk_id: The id of the talk
+* tag_id: The id of the tag
+
 Response:
 
 ```
 #!json
 
 [
-{
-"talk_id":"1",
-"tag_id":"1"
-},
-...
+    {
+        "talk_id":"1",
+        "tag_id":"1"
+    },
+    ...
 ]
 ```
 
@@ -208,17 +234,21 @@ Response:
 
 **GET /talk_speakers**
 
+Return all talkSpeakers. This is to associate multiple speakers with multiple talks
+* talk_id: The id of the talk
+* speaker_id: The id of the speaker
+
 Response:
 
 ```
 #!json
 
 [
-{
-"talk_id":"1",
-"speaker_id":"1"
-},
-...
+    {
+        "talk_id":"1",
+        "speaker_id":"1"
+    },
+    ...
 ]
 ```
 
@@ -226,13 +256,20 @@ Response:
 
 **GET /news**
 
+Return all newsItems.
+* id: The id of the newsItem
+* title: The title of the newsItem
+* img: The image of the newsItem, a url to a online image resource
+* short_description: Plain text short description of the news
+* long_description: Plain text or HTML full description of the news
+
 Response:
 
 ```
 #!json
 
 [
-{
+    {
         "id": "39",
         "title": "AFTERPARTY @ HOOCHIE COOCHIE",
         "img": "http://multi-mania.be/14/wp-content/uploads/hoochie-coochie-3-470x470.jpg",
@@ -241,13 +278,15 @@ Response:
         "importance": "0",
         "order": "0"
     },
-...
+    ...
 ]
 ```
 
 ### Users ###
 
 **POST /users/:id**
+
+Inserts a user.
 
 Response: The response body will be the ":id" if inserted successfully
 
@@ -259,7 +298,7 @@ Response: The response looks like the GET /talks response with the difference th
 #!json
 
 [
-{
+    {
         "id": "1",
         "title": "the title of the talk",
         "from": "2014-05-19 09:30:00",
@@ -269,18 +308,24 @@ Response: The response looks like the GET /talks response with the difference th
         "isKeynote": "true",
         "isFavorite": "true"
     },
-...
+    ...
 ]
 ```
 
 **POST /users/:userId/talks/:talkId**
 
+Favorite a talk for a user.
+
 Response: The response will either be "success" or an error message.
 
 **DELETE /users/:userId/talks/:talkId**
 
+Unfavorite a talk for a user
+
 Response: The response will either be "success" or an error message.
 
 **GET /users/:userId/lastupdated**
+
+Get the last time a user modified his favorites.
 
 Response: The response will return the date like this "2014-12-16 23:06:43"
